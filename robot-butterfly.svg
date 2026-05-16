@@ -1,0 +1,450 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <title>Tiny robot chasing a glowing butterfly in a futuristic garden</title>
+
+  <defs>
+    <!-- Sky gradient: deep space purple to neon pink horizon -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0420"/>
+      <stop offset="55%" stop-color="#3a0a5e"/>
+      <stop offset="85%" stop-color="#a8126b"/>
+      <stop offset="100%" stop-color="#ff5d8f"/>
+    </linearGradient>
+
+    <!-- Distant glow on the horizon -->
+    <radialGradient id="horizonGlow" cx="0.5" cy="1" r="0.6">
+      <stop offset="0%" stop-color="#ffd1f0" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#ff5d8f" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ff5d8f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Plant glow -->
+    <linearGradient id="plantGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#00b894"/>
+      <stop offset="100%" stop-color="#00ffd5"/>
+    </linearGradient>
+
+    <linearGradient id="plantGrad2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#7d00ff"/>
+      <stop offset="100%" stop-color="#ff7df9"/>
+    </linearGradient>
+
+    <!-- Robot metal -->
+    <linearGradient id="robotBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8eef7"/>
+      <stop offset="50%" stop-color="#a9b4c8"/>
+      <stop offset="100%" stop-color="#5a6478"/>
+    </linearGradient>
+
+    <linearGradient id="robotBelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4458"/>
+      <stop offset="100%" stop-color="#1a1f2e"/>
+    </linearGradient>
+
+    <!-- Butterfly wing -->
+    <radialGradient id="wingGlow" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#7df9ff"/>
+      <stop offset="100%" stop-color="#1e90ff" stop-opacity="0.2"/>
+    </radialGradient>
+
+    <radialGradient id="butterflyAura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#a8f3ff" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#7df9ff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#7df9ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glow filters -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="bigGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Grid pattern for the floor -->
+    <linearGradient id="gridFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00ffd5" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#00ffd5" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#00ffd5" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Butterfly flight path (used by animateMotion) -->
+    <path id="flightPath"
+          d="M 720,140
+             C 600,80 500,260 420,180
+             S 240,90 160,200
+             S 120,360 260,300
+             S 460,200 560,280
+             S 720,360 720,140 Z"/>
+
+    <!-- Single butterfly symbol (re-used for trail) -->
+    <symbol id="butterfly" overflow="visible">
+      <!-- Soft aura -->
+      <circle r="26" fill="url(#butterflyAura)">
+        <animate attributeName="r" values="22;30;22" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Body -->
+      <ellipse cx="0" cy="0" rx="1.2" ry="6" fill="#0a1830"/>
+      <circle cx="0" cy="-6" r="1.6" fill="#0a1830"/>
+      <!-- Antennae -->
+      <path d="M -0.5 -7 Q -3 -11 -5 -10" stroke="#0a1830" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+      <path d="M 0.5 -7 Q 3 -11 5 -10" stroke="#0a1830" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+      <!-- Wings (left & right groups so we can flap them) -->
+      <g filter="url(#glow)">
+        <g>
+          <path d="M 0,-3 C -16,-14 -22,-2 -14,8 C -8,14 -2,8 0,3 Z"
+                fill="url(#wingGlow)" opacity="0.95"/>
+          <path d="M 0,2 C -12,2 -14,12 -8,14 C -3,15 0,9 0,5 Z"
+                fill="url(#wingGlow)" opacity="0.85"/>
+          <animateTransform attributeName="transform" type="scale"
+                            values="1 1; 0.25 1; 1 1; 0.25 1; 1 1"
+                            dur="0.55s" repeatCount="indefinite"
+                            additive="sum"/>
+        </g>
+        <g>
+          <path d="M 0,-3 C 16,-14 22,-2 14,8 C 8,14 2,8 0,3 Z"
+                fill="url(#wingGlow)" opacity="0.95"/>
+          <path d="M 0,2 C 12,2 14,12 8,14 C 3,15 0,9 0,5 Z"
+                fill="url(#wingGlow)" opacity="0.85"/>
+          <animateTransform attributeName="transform" type="scale"
+                            values="1 1; 0.25 1; 1 1; 0.25 1; 1 1"
+                            dur="0.55s" repeatCount="indefinite"
+                            additive="sum"/>
+        </g>
+      </g>
+      <!-- Wing sparkles -->
+      <circle cx="-10" cy="0" r="1" fill="#ffffff">
+        <animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="10" cy="0" r="1" fill="#ffffff">
+        <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+    </symbol>
+  </defs>
+
+  <!-- =================== BACKGROUND =================== -->
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <rect width="800" height="500" fill="url(#horizonGlow)"/>
+
+  <!-- Twin moons / planets -->
+  <g filter="url(#glow)">
+    <circle cx="640" cy="90" r="34" fill="#ffe1f3" opacity="0.95"/>
+    <circle cx="640" cy="90" r="34" fill="#ff9ccf" opacity="0.4"/>
+    <ellipse cx="640" cy="92" rx="50" ry="6" fill="none" stroke="#ffd1ec" stroke-width="1" opacity="0.6"
+             transform="rotate(-18 640 92)"/>
+    <circle cx="120" cy="70" r="14" fill="#cdf6ff" opacity="0.9"/>
+  </g>
+
+  <!-- Twinkling stars -->
+  <g fill="#ffffff">
+    <circle cx="60"  cy="40"  r="1.2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.3s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="30"  r="0.9"><animate attributeName="opacity" values="1;0.2;1"   dur="1.7s" repeatCount="indefinite"/></circle>
+    <circle cx="320" cy="60"  r="1.4"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="450" cy="25"  r="0.8"><animate attributeName="opacity" values="1;0.4;1"   dur="2.1s" repeatCount="indefinite"/></circle>
+    <circle cx="540" cy="80"  r="1.0"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="720" cy="40"  r="1.3"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="780" cy="120" r="0.9"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="30"  cy="150" r="0.8"><animate attributeName="opacity" values="1;0.3;1"   dur="2.2s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- Distant futuristic skyline -->
+  <g opacity="0.55" fill="#1a0d2e">
+    <polygon points="0,330 40,330 50,300 70,300 80,260 100,260 110,300 140,300 150,330 200,330 200,360 0,360"/>
+    <polygon points="200,330 220,330 230,290 250,290 260,250 280,250 285,210 305,210 315,250 340,250 345,290 380,290 385,330 460,330 460,360 200,360"/>
+    <polygon points="460,330 490,330 495,300 520,300 530,275 555,275 565,310 600,310 610,330 660,330 670,300 700,300 710,275 740,275 750,330 800,330 800,360 460,360"/>
+    <!-- Window lights -->
+    <g fill="#7df9ff">
+      <rect x="92"  y="278" width="3" height="3"/>
+      <rect x="265" y="262" width="3" height="3"/>
+      <rect x="293" y="222" width="3" height="3"/>
+      <rect x="540" y="288" width="3" height="3"/>
+      <rect x="678" y="312" width="3" height="3"/>
+      <rect x="722" y="290" width="3" height="3"/>
+    </g>
+  </g>
+
+  <!-- =================== GRID FLOOR =================== -->
+  <g stroke="url(#gridFade)" stroke-width="1" fill="none" opacity="0.9">
+    <!-- Horizontal lines (perspective) -->
+    <line x1="0"   y1="360" x2="800" y2="360"/>
+    <line x1="-20" y1="380" x2="820" y2="380"/>
+    <line x1="-50" y1="405" x2="850" y2="405"/>
+    <line x1="-90" y1="435" x2="890" y2="435"/>
+    <line x1="-140" y1="470" x2="940" y2="470"/>
+    <!-- Vanishing-point vertical lines -->
+    <line x1="400" y1="360" x2="-200" y2="500"/>
+    <line x1="400" y1="360" x2="0"    y2="500"/>
+    <line x1="400" y1="360" x2="160"  y2="500"/>
+    <line x1="400" y1="360" x2="280"  y2="500"/>
+    <line x1="400" y1="360" x2="360"  y2="500"/>
+    <line x1="400" y1="360" x2="440"  y2="500"/>
+    <line x1="400" y1="360" x2="520"  y2="500"/>
+    <line x1="400" y1="360" x2="640"  y2="500"/>
+    <line x1="400" y1="360" x2="800"  y2="500"/>
+    <line x1="400" y1="360" x2="1000" y2="500"/>
+  </g>
+
+  <!-- =================== GARDEN PLANTS =================== -->
+  <!-- Glowing crystal flowers (background) -->
+  <g filter="url(#glow)">
+    <g transform="translate(80,360)">
+      <rect x="-1.5" y="0" width="3" height="40" fill="#00b894"/>
+      <polygon points="0,-14 8,-2 0,4 -8,-2" fill="url(#plantGrad)"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="-3 0 40; 3 0 40; -3 0 40" dur="4s" repeatCount="indefinite" additive="sum"/>
+    </g>
+    <g transform="translate(140,370)">
+      <rect x="-1.5" y="0" width="3" height="35" fill="#7d00ff"/>
+      <polygon points="0,-12 7,-2 0,3 -7,-2" fill="url(#plantGrad2)"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="3 0 35; -3 0 35; 3 0 35" dur="3.5s" repeatCount="indefinite" additive="sum"/>
+    </g>
+    <g transform="translate(700,370)">
+      <rect x="-1.5" y="0" width="3" height="30" fill="#00b894"/>
+      <polygon points="0,-12 7,-2 0,3 -7,-2" fill="url(#plantGrad)"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="-4 0 30; 4 0 30; -4 0 30" dur="4.5s" repeatCount="indefinite" additive="sum"/>
+    </g>
+    <g transform="translate(750,365)">
+      <rect x="-1.5" y="0" width="3" height="38" fill="#7d00ff"/>
+      <polygon points="0,-13 7,-2 0,3 -7,-2" fill="url(#plantGrad2)"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="4 0 38; -4 0 38; 4 0 38" dur="3.8s" repeatCount="indefinite" additive="sum"/>
+    </g>
+  </g>
+
+  <!-- Foreground plants (taller, glow stronger) -->
+  <g filter="url(#bigGlow)">
+    <!-- Left plant cluster -->
+    <g transform="translate(60,460)">
+      <path d="M 0 0 Q -10 -40 -4 -80 Q 0 -100 6 -80 Q 12 -40 0 0 Z" fill="url(#plantGrad)"/>
+      <circle cx="-2" cy="-78" r="4" fill="#aaffea">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="-2 0 0; 2 0 0; -2 0 0" dur="5s" repeatCount="indefinite" additive="sum"/>
+    </g>
+
+    <g transform="translate(110,470)">
+      <path d="M 0 0 Q -8 -30 -2 -60 Q 2 -75 6 -60 Q 10 -30 0 0 Z" fill="url(#plantGrad2)"/>
+      <circle cx="2" cy="-58" r="3.5" fill="#ffd1ff">
+        <animate attributeName="opacity" values="1;0.4;1" dur="2.3s" repeatCount="indefinite"/>
+      </circle>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="3 0 0; -3 0 0; 3 0 0" dur="4.2s" repeatCount="indefinite" additive="sum"/>
+    </g>
+
+    <!-- Right plant cluster -->
+    <g transform="translate(680,470)">
+      <path d="M 0 0 Q -10 -45 -3 -85 Q 1 -105 7 -85 Q 14 -45 0 0 Z" fill="url(#plantGrad)"/>
+      <circle cx="2" cy="-83" r="4.5" fill="#aaffea">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="2.9s" repeatCount="indefinite"/>
+      </circle>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="-2 0 0; 2 0 0; -2 0 0" dur="4.8s" repeatCount="indefinite" additive="sum"/>
+    </g>
+
+    <g transform="translate(740,465)">
+      <path d="M 0 0 Q -9 -35 -2 -70 Q 2 -88 6 -70 Q 12 -35 0 0 Z" fill="url(#plantGrad2)"/>
+      <circle cx="2" cy="-68" r="3.8" fill="#ffd1ff">
+        <animate attributeName="opacity" values="1;0.4;1" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="2 0 0; -2 0 0; 2 0 0" dur="4.1s" repeatCount="indefinite" additive="sum"/>
+    </g>
+
+    <!-- Mid grass tufts -->
+    <g transform="translate(280,480)" stroke="#00ffd5" stroke-width="1.5" fill="none" stroke-linecap="round">
+      <path d="M 0 0 Q 2 -15 -2 -30"/>
+      <path d="M 6 0 Q 8 -10 4 -22"/>
+      <path d="M -6 0 Q -8 -12 -4 -25"/>
+    </g>
+    <g transform="translate(520,485)" stroke="#ff7df9" stroke-width="1.5" fill="none" stroke-linecap="round">
+      <path d="M 0 0 Q 2 -14 -2 -28"/>
+      <path d="M 6 0 Q 8 -9 4 -20"/>
+      <path d="M -6 0 Q -8 -11 -4 -23"/>
+    </g>
+  </g>
+
+  <!-- Floating dust particles -->
+  <g fill="#7df9ff" filter="url(#glow)">
+    <circle cx="200" cy="300" r="1.4" opacity="0.7">
+      <animate attributeName="cy" values="320;200;320" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="350" cy="280" r="1.2" opacity="0.6">
+      <animate attributeName="cy" values="340;180;340" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0" dur="11s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="320" r="1.6" opacity="0.7">
+      <animate attributeName="cy" values="350;200;350" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="620" cy="290" r="1.1" opacity="0.6">
+      <animate attributeName="cy" values="330;160;330" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0" dur="12s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- =================== ROBOT =================== -->
+  <!-- The whole robot moves left-right, chasing the butterfly -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+                      values="320,0; 420,0; 360,0; 460,0; 380,0; 320,0"
+                      dur="8s" repeatCount="indefinite"/>
+
+    <!-- subtle bob up/down -->
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+                        values="0,0; 0,-4; 0,0; 0,-4; 0,0"
+                        dur="0.6s" repeatCount="indefinite" additive="sum"/>
+
+      <!-- Robot shadow on grid -->
+      <ellipse cx="0" cy="445" rx="32" ry="5" fill="#000" opacity="0.45"/>
+
+      <!-- Hover thruster glow under the robot -->
+      <ellipse cx="0" cy="438" rx="22" ry="4" fill="#7df9ff" opacity="0.55" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="rx" values="20;26;20" dur="0.5s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Legs / hover pads -->
+      <g>
+        <rect x="-16" y="420" width="10" height="14" rx="3" fill="#5a6478"/>
+        <rect x="6"   y="420" width="10" height="14" rx="3" fill="#5a6478"/>
+        <ellipse cx="-11" cy="436" rx="8" ry="2.5" fill="#7df9ff" opacity="0.9" filter="url(#glow)"/>
+        <ellipse cx="11"  cy="436" rx="8" ry="2.5" fill="#7df9ff" opacity="0.9" filter="url(#glow)"/>
+      </g>
+
+      <!-- Body -->
+      <rect x="-26" y="370" width="52" height="55" rx="10" fill="url(#robotBody)" stroke="#3b4458" stroke-width="1.2"/>
+      <!-- Belly screen -->
+      <rect x="-18" y="384" width="36" height="22" rx="4" fill="url(#robotBelly)"/>
+      <g font-family="monospace" font-size="6" fill="#7df9ff">
+        <text x="-14" y="392">TRGT:BFLY</text>
+        <text x="-14" y="400">CHASE...</text>
+        <animate attributeName="opacity" values="1;0.4;1" dur="0.8s" repeatCount="indefinite"/>
+      </g>
+      <!-- Body bolts -->
+      <circle cx="-22" cy="374" r="1.5" fill="#3b4458"/>
+      <circle cx="22"  cy="374" r="1.5" fill="#3b4458"/>
+      <circle cx="-22" cy="421" r="1.5" fill="#3b4458"/>
+      <circle cx="22"  cy="421" r="1.5" fill="#3b4458"/>
+
+      <!-- Left arm (static-ish, slight sway) -->
+      <g transform="translate(-26,378)">
+        <rect x="-4" y="0" width="8" height="22" rx="3" fill="url(#robotBody)" stroke="#3b4458" stroke-width="1"/>
+        <circle cx="0" cy="0" r="4" fill="#5a6478"/>
+        <animateTransform attributeName="transform" type="rotate"
+                          values="-10; 10; -10" dur="0.6s" repeatCount="indefinite" additive="sum"/>
+      </g>
+
+      <!-- Right arm — REACHING UP for the butterfly with a net -->
+      <g transform="translate(26,378)">
+        <animateTransform attributeName="transform" type="rotate"
+                          values="-110; -150; -110; -160; -110"
+                          dur="2.4s" repeatCount="indefinite" additive="sum"/>
+        <!-- Upper arm -->
+        <rect x="-4" y="0" width="8" height="22" rx="3" fill="url(#robotBody)" stroke="#3b4458" stroke-width="1"/>
+        <circle cx="0" cy="0" r="4" fill="#5a6478"/>
+        <!-- Forearm + net -->
+        <g transform="translate(0,22)">
+          <rect x="-3" y="0" width="6" height="20" rx="2" fill="url(#robotBody)" stroke="#3b4458" stroke-width="1"/>
+          <!-- Net hoop -->
+          <g transform="translate(0,22)">
+            <circle r="14" fill="none" stroke="#e8eef7" stroke-width="2"/>
+            <!-- Net mesh -->
+            <g stroke="#e8eef7" stroke-width="0.6" fill="none" opacity="0.85">
+              <path d="M -12 -4 Q 0 6 12 -4"/>
+              <path d="M -12 0  Q 0 12 12 0"/>
+              <path d="M -10 6  Q 0 16 10 6"/>
+              <path d="M -8 -8  L -8 8"/>
+              <path d="M 0  -10 L 0  10"/>
+              <path d="M 8  -8  L 8  8"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Head -->
+      <g>
+        <!-- gentle head tilt as it tracks the butterfly -->
+        <animateTransform attributeName="transform" type="rotate"
+                          values="-6 0 360; 6 0 360; -6 0 360"
+                          dur="4s" repeatCount="indefinite"/>
+
+        <!-- Neck -->
+        <rect x="-5" y="358" width="10" height="14" fill="#5a6478"/>
+        <!-- Head shell -->
+        <rect x="-22" y="328" width="44" height="36" rx="10" fill="url(#robotBody)" stroke="#3b4458" stroke-width="1.2"/>
+        <!-- Visor -->
+        <rect x="-17" y="338" width="34" height="14" rx="6" fill="#0a1830"/>
+        <!-- Eyes -->
+        <circle cx="-8" cy="345" r="3" fill="#7df9ff" filter="url(#glow)">
+          <animate attributeName="r" values="3;3.4;3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="8"  cy="345" r="3" fill="#7df9ff" filter="url(#glow)">
+          <animate attributeName="r" values="3;3.4;3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Cheek vents -->
+        <rect x="-21" y="354" width="6" height="2" fill="#3b4458"/>
+        <rect x="15"  y="354" width="6" height="2" fill="#3b4458"/>
+        <!-- Mouth (a little determined frown) -->
+        <path d="M -6 360 Q 0 358 6 360" stroke="#3b4458" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Antenna -->
+        <line x1="0" y1="328" x2="0" y2="312" stroke="#3b4458" stroke-width="2"/>
+        <circle cx="0" cy="310" r="3" fill="#ff5d8f" filter="url(#glow)">
+          <animate attributeName="opacity" values="1;0.4;1" dur="0.8s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Antenna wiggle -->
+        <g>
+          <animateTransform attributeName="transform" type="rotate"
+                            values="-8 0 328; 8 0 328; -8 0 328" dur="1.2s" repeatCount="indefinite"/>
+          <line x1="0" y1="328" x2="0" y2="312" stroke="#3b4458" stroke-width="0.1"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- =================== BUTTERFLY =================== -->
+  <!-- A faint trail of butterfly afterimages -->
+  <g opacity="0.25">
+    <use href="#butterfly" transform="scale(0.8)">
+      <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" begin="-0.4s">
+        <mpath href="#flightPath"/>
+      </animateMotion>
+    </use>
+  </g>
+  <g opacity="0.45">
+    <use href="#butterfly" transform="scale(0.9)">
+      <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" begin="-0.2s">
+        <mpath href="#flightPath"/>
+      </animateMotion>
+    </use>
+  </g>
+  <!-- The real, fully glowing butterfly -->
+  <g>
+    <use href="#butterfly">
+      <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#flightPath"/>
+      </animateMotion>
+    </use>
+  </g>
+
+  <!-- =================== FOREGROUND VIGNETTE =================== -->
+  <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+  </radialGradient>
+  <rect width="800" height="500" fill="url(#vignette)" pointer-events="none"/>
+</svg>
